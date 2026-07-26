@@ -1,0 +1,115 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  margin: 0;
+  background-image: url(image/88FDT.jpg);
+  background-repeat: no-repeat;
+  background-size: cover; /* Ép ảnh phủ kín */
+  background-position: center; /* Canh giữa ảnh */
+}
+.grid-container {
+  display: grid;
+  position: relative;
+  grid-template-columns: 1fr 1fr; /* Chia 2 cột bằng nhau */
+  gap: 30px; /* Khoảng cách giữa các ô */
+  justify-content: center; /* Căn giữa theo chiều ngang */
+  width: fit-content;
+  margin: 100px auto; /* Căn giữa trang */
+}
+.btn-back-style {
+  position: absolute;
+  border: none;
+  font-size: 20px; /* Cố định vị trí trên màn hình */
+  bottom: 40px; /* Cách cạnh dưới 20px */
+  padding: 10px 20px;
+  text-decoration: underline;
+  cursor: pointer;
+  font-weight: bold;
+  background-color: transparent;
+  transition: 0.3s;
+  bottom: -204px;
+  left: 258px;
+}
+.btn-back-style:hover {
+  color: black;
+}
+
+.box {
+  width: 288px; /* Kích thước ô */
+  height: 288px;
+  border: 12px solid lightblue; /* Màu viền xanh như trong ảnh */
+  border-radius: 18px; /* Bo góc */
+  display: flex;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+  background-color: white;
+  transition: transform 0.3s;
+}
+
+.box:hover {
+  transform: scale(1.1); /* Hiệu ứng phóng to khi di chuột vào */
+  cursor: pointer;
+}
+.box:active {
+  transform: scale(0.9); /* Hiệu ứng phóng to khi di chuột vào */
+  cursor: pointer;
+}
+
+.box img,
+.box a {
+  width: 180px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Trạng thái ban đầu: Ẩn và thu nhỏ ảnh về 0 */
+  opacity: 0;
+  transform: scale(0);
+
+  /* Gọi hiệu ứng chạy khi vào trang */
+  animation: imagePopIn 0.6s ease forwards;
+}
+@keyframes imagePopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.15); /* Ảnh bên trong phóng to vượt mức một chút */
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1); /* Ảnh thu về kích thước chuẩn và đứng im */
+  }
+}
+
+/* 5. Thiết lập độ trễ (animation-delay) theo chiều kim đồng hồ cho từng ảnh */
+#letter img,
+#letter a {
+  animation-delay: 0.2s; /* Trên - Trái */
+}
+
+#flower img {
+  animation-delay: 0.5s; /* Trên - Phải */
+}
+
+#song img {
+  animation-delay: 0.8s; /* Dưới - Phải */
+}
+
+#game img {
+  animation-delay: 1.1s; /* Dưới - Trái */
+}

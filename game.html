@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>By HenryT</title>
+    <link rel="icon" href="image/cat.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --text-color: #f8fafc;
+      }
+
+      body {
+        color: var(--text-color);
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        overflow-x: hidden;
+        transition: background 0.5s ease;
+        padding: 20px 10px;
+        box-sizing: border-box;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* 1. BACKGROUND CHO MÀN HÌNH START */
+      body.start-bg {
+        background: url(image/game1.png) no-repeat center center fixed;
+        background-size: cover;
+      }
+
+      /* 2. BACKGROUND CHO MÀN HÌNH CHƠI GAME */
+      body.game-bg {
+        background: url(image/game2.png) no-repeat center center fixed;
+        background-size: cover;
+      }
+
+      /* HIỆU ỨNG SAO BAY (BACKGROUND PARTICLES) */
+      .star-particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background-color: #facc15;
+        box-shadow: 0 0 6px #facc15;
+        animation: flyUp linear infinite;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      @keyframes flyUp {
+        0% {
+          transform: translateY(100vh) scale(0.5);
+          opacity: 0;
+        }
+        50% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-10vh) scale(1.2);
+          opacity: 0;
+        }
+      }
+
+      /* Màn hình Start */
+      #start-screen {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 20px;
+        z-index: 2;
+      }
+
+      #start-screen h1 {
+        font-size: 2rem;
+        color: #facc15;
+        text-shadow: 4px 4px #b45309;
+        line-height: 1.5;
+        font-family: "Press Start 2P", monospace;
+      }
+
+      /* Hiển thị Điểm Cao Nhất ở màn hình chính */
+      .high-score-display {
+        font-size: 0.75rem;
+        background: rgba(15, 23, 42, 0.85);
+        border: 2px solid #eab308;
+        padding: 10px 15px;
+        border-radius: 4px;
+        color: #facc15;
+        font-family: "Press Start 2P", monospace;
+        box-shadow: 2px 2px 0px #000;
+      }
+
+      /* Nút Start phong cách Pixel Art */
+      .pixel-btn {
+        background-color: #22c55e;
+        color: #ffffff;
+        font-family: "Press Start 2P", monospace;
+        font-size: 1.2rem;
+        padding: 18px 30px;
+        border: 4px solid #14532d;
+        box-shadow:
+          0 6px 0 #15803d,
+          0 12px 20px rgba(0, 0, 0, 0.4);
+        cursor: pointer;
+        text-transform: uppercase;
+        transition: all 0.1s ease;
+      }
+
+      .pixel-btn:hover {
+        background-color: #16a34a;
+        transform: translateY(-2px);
+        box-shadow:
+          0 8px 0 #15803d,
+          0 15px 25px rgba(0, 0, 0, 0.5);
+      }
+
+      .pixel-btn:active {
+        transform: translateY(4px);
+        box-shadow:
+          0 2px 0 #15803d,
+          0 5px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Giao diện chính của Game (Ẩn lúc đầu) */
+      #game-container {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        max-width: 600px;
+        font-family: "Press Start 2P", monospace;
+        z-index: 2;
+      }
+
+      h2.game-title {
+        font-size: 1.2rem;
+        margin-bottom: 12px;
+        color: #38bdf8;
+        text-shadow: 2px 2px #0369a1;
+        text-align: center;
+      }
+
+      .game-info {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 15px;
+        font-size: 0.65rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .game-info span {
+        background: rgba(30, 41, 59, 0.9);
+        border: 2px solid #475569;
+        padding: 8px 10px;
+        border-radius: 4px;
+        box-shadow: 2px 2px 0px #0f172a;
+      }
+
+      .timer-warning {
+        color: #ef4444 !important;
+        animation: blink 0.8s infinite;
+      }
+
+      @keyframes blink {
+        0% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.4;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+
+      .board-wrapper {
+        min-height: 420px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 10px;
+      }
+
+      .memory-game {
+        display: grid;
+        gap: 15px;
+        perspective: 1000px;
+        justify-content: center;
+      }
+
+      .memory-card {
+        width: 150px;
+        height: 150px;
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 0.4s;
+        cursor: pointer;
+        border-radius: 6px;
+      }
+
+      .memory-card.flip {
+        transform: rotateY(180deg);
+      }
+
+      .front-face,
+      .back-face {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        user-select: none;
+        overflow: hidden;
+        border: 3px solid #334155;
+        box-sizing: border-box;
+      }
+
+      .front-face {
+        background-color: #ffffff;
+        transform: rotateY(180deg);
+      }
+
+      .front-face img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .back-face {
+        background: #3b82f6;
+        color: white;
+        font-size: 1.3rem;
+        border-color: #1d4ed8;
+        box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+      }
+
+      #message-box {
+        font-size: 0.75rem;
+        font-weight: bold;
+        color: #facc15;
+        min-height: 25px;
+        text-align: center;
+        margin-bottom: 10px;
+        text-shadow: 1px 1px #000;
+      }
+
+      .btn-home {
+        background-color: #ef4444;
+        border: 3px solid #991b1b;
+        box-shadow: 0 4px 0 #b91c1c;
+        color: white;
+        font-family: "Press Start 2P", monospace;
+        font-size: 0.7rem;
+        padding: 10px 15px;
+        cursor: pointer;
+        border-radius: 4px;
+      }
+
+      .btn-home:hover {
+        background-color: #dc2626;
+      }
+      .btn-home:active {
+        transform: translateY(2px);
+        box-shadow: 0 2px 0 #b91c1c;
+      }
+
+      .btn-back-style {
+        position: fixed;
+        border: none;
+        font-size: 20px;
+        padding: 10px 20px;
+        cursor: pointer;
+        font-weight: bold;
+        background-color: transparent;
+        transition: 0.3s;
+        bottom: 33px;
+        left: 915px;
+        z-index: 10;
+      }
+
+      .btn-back-style a {
+        color: #ffffff !important;
+        text-decoration: underline;
+      }
+
+      .btn-back-style a:hover {
+        color: #cbd5e1 !important;
+      }
+    </style>
+  </head>
+  <body class="start-bg">
+    <!-- 2 THẺ NHẠC NỀN RIÊNG BIỆT -->
+    <audio id="bgm1" src="background1.weba" loop></audio>
+    <audio id="bgm2" src="background2.weba" loop></audio>
+
+    <!-- MÀN HÌNH START PIXEL -->
+    <div id="start-screen">
+      <h1>PIXEL MEMORY<br />CHALLENGE</h1>
+      <div class="high-score-display">
+        🏆 High Score: <span id="highScoreText">0</span>
+      </div>
+      <button class="pixel-btn" onclick="startGame()">▶ START GAME</button>
+    </div>
+
+    <button id="btn-back" class="btn-back-style">
+      <a href="element.html">Back</a>
+    </button>
+
+    <!-- GIAO DIỆN TRÒ CHƠI -->
+    <div id="game-container">
+      <h2 class="game-title">MEMORY FLIP</h2>
+
+      <div class="game-info">
+        <span>Level: <strong id="level">1</strong></span>
+        <span>Score: <strong id="score">0</strong></span>
+        <span>Flips: <strong id="flips">0</strong></span>
+        <span>Time: <strong id="timer">60</strong>s</span>
+      </div>
+
+      <div class="board-wrapper">
+        <div class="memory-game" id="gameBoard"></div>
+      </div>
+
+      <div id="message-box"></div>
+      <button class="btn-home" onclick="returnToHome()">MAIN MENU</button>
+    </div>
+
+    <script>
+      const bodyTag = document.body;
+      const startScreen = document.getElementById("start-screen");
+      const gameContainer = document.getElementById("game-container");
+      const gameBoard = document.getElementById("gameBoard");
+      const levelEl = document.getElementById("level");
+      const scoreEl = document.getElementById("score");
+      const flipsEl = document.getElementById("flips");
+      const timerEl = document.getElementById("timer");
+      const messageBox = document.getElementById("message-box");
+      const btnBack = document.getElementById("btn-back");
+      const highScoreText = document.getElementById("highScoreText");
+
+      const bgm1 = document.getElementById("bgm1");
+      const bgm2 = document.getElementById("bgm2");
+
+      // Đọc điểm cao nhất từ localStorage khi tải trang
+      let highScore = localStorage.getItem("pixelMemoryHighScore") || 0;
+      highScoreText.textContent = highScore;
+
+      window.addEventListener("load", () => {
+        bgm1.volume = 0.5;
+        bgm1.play().catch(() => {});
+      });
+
+      // TẠO HIỆU ỨNG SAO BAY (PARTICLES)
+      function createStars() {
+        const star = document.createElement("div");
+        star.classList.add("star-particle");
+        star.style.left = Math.random() * 100 + "vw";
+        star.style.animationDuration = Math.random() * 3 + 2 + "s";
+        star.style.opacity = Math.random();
+        document.body.appendChild(star);
+
+        setTimeout(() => {
+          star.remove();
+        }, 5000);
+      }
+      setInterval(createStars, 200);
+
+      const imageIdPool = [
+        "p1.jpg",
+        "p2.jpg",
+        "p3.jpg",
+        "p4.jpg",
+        "p5.jpg",
+        "p6.jpg",
+        "p7.jpg",
+        "p8.jpg",
+        "p9.jpg",
+        "p10.jpg",
+        "p11.jpg",
+        "p12.jpg",
+        "p13.jpg",
+        "p14.jpg",
+        "p15.jpg",
+        "p16.jpg",
+        "p17.jpg",
+        "p18.jpg",
+        "p19.jpg",
+        "p20.jpg",
+      ];
+
+      let currentLevel = 1;
+      let score = 0;
+      let totalFlips = 0;
+      let levelFlips = 0;
+
+      let timeLeft = 60;
+      let timerInterval = null;
+
+      let hasFlippedCard = false;
+      let lockBoard = false;
+      let firstCard, secondCard;
+      let matchedPairs = 0;
+      let totalPairs = 0;
+
+      function checkHighScore() {
+        if (score > highScore) {
+          highScore = score;
+          localStorage.setItem("pixelMemoryHighScore", highScore);
+          highScoreText.textContent = highScore;
+        }
+      }
+
+      function startGame() {
+        bgm1.pause();
+        bgm1.currentTime = 0;
+
+        bgm2.volume = 0.5;
+        bgm2.play().catch(() => {});
+
+        bodyTag.classList.remove("start-bg");
+        bodyTag.classList.add("game-bg");
+
+        startScreen.style.display = "none";
+        btnBack.style.display = "none";
+
+        gameContainer.style.display = "flex";
+        resetGameValues();
+        initGame();
+      }
+
+      function returnToHome() {
+        clearInterval(timerInterval);
+        checkHighScore(); // Kiểm tra lưu điểm khi bấm về menu
+
+        bgm2.pause();
+        bgm2.currentTime = 0;
+
+        bgm1.volume = 0.5;
+        bgm1.play().catch(() => {});
+
+        bodyTag.classList.remove("game-bg");
+        bodyTag.classList.add("start-bg");
+
+        gameContainer.style.display = "none";
+        startScreen.style.display = "flex";
+        btnBack.style.display = "block";
+
+        highScoreText.textContent = highScore; // Cập nhật lại ngoài màn hình chính
+      }
+
+      function resetGameValues() {
+        currentLevel = 1;
+        score = 0;
+        totalFlips = 0;
+      }
+
+      function initGame() {
+        clearInterval(timerInterval);
+        messageBox.textContent = "";
+        hasFlippedCard = false;
+        lockBoard = false;
+        firstCard = null;
+        secondCard = null;
+        matchedPairs = 0;
+        levelFlips = 0;
+
+        let rows, cols;
+        if (currentLevel === 1) {
+          rows = 2;
+          cols = 3;
+          timeLeft = 45;
+        } else if (currentLevel === 2) {
+          rows = 3;
+          cols = 4;
+          timeLeft = 75;
+        } else if (currentLevel === 3) {
+          rows = 4;
+          cols = 4;
+          timeLeft = 100;
+        } else if (currentLevel === 4) {
+          rows = 4;
+          cols = 5;
+          timeLeft = 130;
+        } else if (currentLevel === 5) {
+          rows = 4;
+          cols = 6;
+          timeLeft = 160;
+        } else if (currentLevel === 6) {
+          rows = 5;
+          cols = 6;
+          timeLeft = 200;
+        } else if (currentLevel === 7) {
+          rows = 5;
+          cols = 8;
+          timeLeft = 260;
+        } else {
+          rows = 5;
+          cols = 8;
+          timeLeft = 300;
+        }
+
+        totalPairs = (rows * cols) / 2;
+        gameBoard.style.gridTemplateColumns = `repeat(${cols}, 150px)`;
+
+        timerEl.textContent = timeLeft;
+        timerEl.classList.remove("timer-warning");
+
+        timerInterval = setInterval(() => {
+          timeLeft--;
+          timerEl.textContent = timeLeft;
+
+          if (timeLeft <= 5) {
+            timerEl.classList.add("timer-warning");
+          }
+
+          if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            lockBoard = true;
+            messageBox.textContent = `⏰ HẾT GIỜ! THỬ LẠI MÀN ${currentLevel}`;
+            checkHighScore(); // Cập nhật điểm cao nếu thua
+            setTimeout(() => {
+              initGame();
+            }, 2000);
+          }
+        }, 1000);
+
+        let shuffledPool = [...imageIdPool].sort(() => 0.5 - Math.random());
+        let selectedIds = shuffledPool.slice(0, totalPairs);
+
+        let cardImages = [...selectedIds, ...selectedIds];
+        cardImages.sort(() => 0.5 - Math.random());
+
+        gameBoard.innerHTML = "";
+        cardImages.forEach((imgName) => {
+          const card = document.createElement("div");
+          card.classList.add("memory-card");
+          card.dataset.id = imgName;
+
+          const imageUrl = `image/${imgName}`;
+
+          card.innerHTML = `
+            <div class="front-face">
+                <img src="${imageUrl}" alt="Card Image">
+            </div>
+            <div class="back-face">?</div>
+          `;
+
+          card.addEventListener("click", flipCard);
+          gameBoard.appendChild(card);
+        });
+
+        levelEl.textContent = currentLevel;
+        scoreEl.textContent = score;
+        flipsEl.textContent = totalFlips;
+      }
+
+      function flipCard() {
+        if (lockBoard) return;
+        if (this === firstCard) return;
+
+        this.classList.add("flip");
+
+        if (!hasFlippedCard) {
+          hasFlippedCard = true;
+          firstCard = this;
+          return;
+        }
+
+        secondCard = this;
+        totalFlips++;
+        levelFlips++;
+        flipsEl.textContent = totalFlips;
+
+        checkForMatch();
+      }
+
+      function checkForMatch() {
+        let isMatch = firstCard.dataset.id === secondCard.dataset.id;
+
+        if (isMatch) {
+          disableCards();
+          score += 20 * currentLevel;
+          scoreEl.textContent = score;
+          matchedPairs++;
+
+          checkHighScore(); // Cập nhật liên tục điểm cao khi tích lũy điểm
+
+          if (matchedPairs === totalPairs) {
+            clearInterval(timerInterval);
+
+            let timeBonus = timeLeft * 10 * currentLevel;
+            score += timeBonus;
+            scoreEl.textContent = score;
+
+            checkHighScore(); // Cập nhật điểm cao khi qua màn
+
+            messageBox.textContent = `🎉 WIN MÀN ${currentLevel}! +${timeBonus} Score`;
+
+            setTimeout(() => {
+              currentLevel++;
+              initGame();
+            }, 2500);
+          }
+        } else {
+          unflipCards();
+        }
+      }
+
+      function disableCards() {
+        firstCard.removeEventListener("click", flipCard);
+        secondCard.removeEventListener("click", flipCard);
+        resetBoard();
+      }
+
+      function unflipCards() {
+        lockBoard = true;
+        setTimeout(() => {
+          firstCard.classList.remove("flip");
+          secondCard.classList.remove("flip");
+          resetBoard();
+        }, 800);
+      }
+
+      function resetBoard() {
+        [hasFlippedCard, lockBoard] = [false, false];
+        [firstCard, secondCard] = [null, null];
+      }
+    </script>
+  </body>
+</html>

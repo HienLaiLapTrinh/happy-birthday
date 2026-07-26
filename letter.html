@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>By HenryT</title>
+    <link rel="icon" href="image/cat.png" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        /* Hình nền trang web */
+        background: url("image/fafaf.jpg") no-repeat center center;
+        background-size: cover;
+        background-color: #fdfcf0;
+        overflow: hidden;
+      }
+
+      /* Khung chứa bức ảnh lá thư */
+      .letter-wrapper {
+        position: relative; /* Cần thiết để định vị lớp chữ bên trong */
+        display: inline-block; /* Chỉ ôm lấy kích thước của ảnh */
+      }
+
+      /* Định dạng thẻ <img> bức thư */
+      .thu {
+        opacity: 0;
+        width: 650px;
+        height: auto;
+        display: block;
+        border: 1px solid black;
+        border-radius: 15px; /* Loại bỏ khoảng hở thừa dưới ảnh */
+        animation: hien 1.5s ease-out 0.5s forwards;
+      }
+
+      /* Vùng chứa chữ, hiệu ứng gạch dưới và thanh trượt */
+      .letter-inside {
+        opacity: 0;
+        animation: hien 1.5s ease-out 0.5s forwards;
+        position: absolute; /* Đặt đè lên trên ảnh */
+
+        /* BẠN CÓ THỂ ĐIỀU CHỈNH 4 THÔNG SỐ NÀY ĐỂ KHỚP VỚI KHUNG TRẮNG TRONG ẢNH CỦA BẠN */
+        top: 130px; /* Đẩy xuống một chút để không đè lên hình mèo góc trên */
+        left: 50px; /* Cách lề trái */
+        right: 50px; /* Cách lề phải */
+        bottom: 170px;
+
+        /* 1. Tạo thanh trượt dọc khi chữ quá dài */
+        overflow-y: auto;
+
+        /* 2. Tạo hiệu ứng dòng kẻ gạch dưới giống giấy viết thư */
+        line-height: 32px;
+        background-image: linear-gradient(
+          to bottom,
+          transparent 31px,
+          #e0e0e0 31px
+        );
+        background-size: 100% 32px;
+
+        /* 3. Định dạng kiểu chữ */
+        font-family: "Comic Sans MS", cursive, sans-serif;
+        font-size: 15px;
+        color: #555;
+        padding-right: 10px; /* Tránh chữ đè sát thanh cuộn */
+        word-wrap: break-word;
+      }
+
+      /* Tùy chỉnh giao diện thanh trượt cho dễ thương */
+      .letter-inside::-webkit-scrollbar {
+        width: 6px;
+      }
+      .letter-inside::-webkit-scrollbar-thumb {
+        background-color: #ffcbf2;
+        border-radius: 10px;
+      }
+      .letter-inside::-webkit-scrollbar-track {
+        background-color: transparent;
+      }
+
+      /* Khoảng cách giữa các đoạn văn khớp với dòng kẻ */
+      .letter-inside p {
+        margin: 0 0 32px 0;
+        padding: 0;
+      }
+      .btn-back-style {
+        border: none;
+        font-size: 20px;
+        position: absolute; /* Cố định vị trí trên màn hình */
+        bottom: 40px; /* Cách cạnh dưới 20px */
+        padding: 10px 20px;
+        text-decoration: underline;
+        cursor: pointer;
+        font-weight: bold;
+        background-color: transparent;
+        transition: 0.3s;
+        bottom: -48px;
+        left: 280px;
+      }
+      .btn-back-style:hover {
+        color: black;
+      }
+      @keyframes hien {
+        from {
+          transform: translateY(-20px);
+        }
+        to {
+          transform: translateY(0px);
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <audio src="pw.mp3" loop autoplay></audio>
+    <div class="letter-wrapper">
+      <!-- Hình ảnh bức thư của bạn -->
+      <img src="image/Thiết kế chưa có tên.jpg" alt="letter" class="thu" />
+
+      <!-- Phần nội dung chữ bên trong -->
+      <div class="letter-inside">
+        <p>Gửi Thư,</p>
+        <p>
+          Hôm nay là ngày đặc biệt của Thư, Hiển chúc Thư tuổi mới thật nhiều
+          niềm vui, xink đẹp, dễ thương, học giỏi, luôn gặp nhiều may mắn trong
+          cuộc sống và đạt được mọi điều mà mình mong muốn, lúc nào cũng nở nụ
+          cười trên môi, chúc Thư tất cả.
+        </p>
+        <p>
+          Hiển viết web này là để tặng Thư mong là Thư sẽ thích, Hiển mới học
+          làm web thôi tay nghề còn non ko được xịn xò mong là Thư vẫn sẽ thích
+          món quà này, dù là Hiển sang học chuyên ngành hệ thống thông tin không
+          liên quan đến web nhiều, nhưng Hiển vẫn sẽ tự học để viết tặng Thư,
+          đây là web limited luôn cho Thư thôi, ko có cái thứ 2, Hiển làm được 2
+          tháng rồi, hằng ngày Hiển làm tối ngủ Hiển chỉ sợ là Thư sẽ lại biến
+          mất tiêu, Thư mà biến mất là Hiển ko còn cơ hội tặng món quà này luôn,
+          cũng muốn nhắn hỏi thăm thường xuyên lắm mà sợ nhắn dữ quá Thư thấy
+          phiền lại cho ăn block thì tui lại chết dở nên thôi nén lại để nay
+          tặng.
+        </p>
+        <p>
+          Kể từ sau ngày thi cuối kì hôm đó, Hiển rất muốn được gặp lại Thư,
+          không biết sao nữa mà muốn vậy á, dù mình học chung với nhau chưa được
+          lâu mấy nhưng mà với tui Thư là 1 người rất đặc biệt, đặc biệt như nào
+          thì Hiển ko biết tả sao ựa, nói chung là Hiển thật sự không muốn mất
+          liên lạc với Thư đâuu.
+        </p>
+        <p>
+          Chắc Thư cũng gần quên tui rồi tại tui như ma ám nên Thư chưa quên
+          được thôi đúng hông, không biết Thư có thấy Hiển phiền ko nữa, còn
+          được liên lạc đến nay là Hiển vui lắm rồi, từ cái hồi tui đòi đi theo
+          Thư lúc Thư thi bằng lái chắc là Thư giận tui lắm, cho Hiển xin lỗi
+          nhiều nha thật ra Hiển muốn theo là tại vì với Hiển thời gian gặp Thư
+          quá ít Hiển muốn đi theo để được gặp Thư thôi, nhưng mà trong 1 tháng
+          mất liên lạc kể từ cái bữa tui đòi đi theo đó, tui đã nằm suy nghĩ tui
+          thấy tui quá đáng quá hôm nay tui muốn xin lỗi về chuyện đó, lúc đó
+          Hiển còn tưởng là Hiển còn được gặp lại Thư nữa rồi, trong lúc mất
+          liên lạc đó Hiển còn tưởng Thư gặp chuyển không may, lo lắm mà ko có
+          liên lạc được, vài ngày sau thì nghĩ đến cái web của trường Hiển lên
+          thì thấy Thư vẫn còn truy cập mấy giờ trước nên mới đỡ lo, Hiển xin
+          lỗi vì đã nghĩ tiêu cực như thế.., à mà này Thư đi đường nhớ cẩn thận
+          nhé, Thư mà bị gì là Hiển buồn lắm, nhớ nha.
+        </p>
+        <p>
+          Thật ra cỏ 4 lá bữa đó tui gấp tặng Thư là có ý đồ hết rồi, tui chỉ
+          mong cho Thư đi đường cẩn thận và thi tốt, thật ra tui yểm bùa may mắn
+          của tui trong đó rồi á ựa đùa thôi tui yểm thiệt, bữa đó tui còn tưởng
+          là ko được gặp nữa rồi, tui đứng gần thang máy để canh Thư đó, lúc đó
+          tui không biết Thư có ghét tui không nhưng mà tui vẫn sẽ lì để được
+          gặp Thư vì tui không muốn mất liên lạc với Thư, gặp được Thư tui vui
+          lắm, tui còn tưởng là sẽ không còn được gặp lại nữa. Đôi lúc tui còn
+          nghĩ chắc Thư ghét tui lắm nên Thư không muốn gặp tui, tui nói thật
+          đấy không biết sao nữa chắc do tui suy nghĩ linh tinh ựa, không sao
+          Thư ghét tui cũng được còn được gặp lại, còn được giữ liên lạc là tui
+          vui rồi. À nhớ rồi, Thư nhớ giữ gìn sức khỏe nha bữa đó tui thấy Thư
+          bệnh, bệnh mà cũng dễ thương nữa..
+        </p>
+        <p>
+          Mong là Thư sẽ giữ liên lạc với tui mãi, vậy thôi Hiển cũng vui rồi,
+          chúc Thư có một ngày sinh nhật thật vui vẻ! ............ Nhớ chị Thư
+          nhiều lắm, mong một ngày không xa sẽ được gặp lại chị Thư.
+        </p>
+        <p>Chị Thư cười xinh lắm nên nhớ cười nhiều lên nha!</p>
+      </div>
+      <button id="btn-back" class="btn-back-style">
+        <a href="element.html"><u>Back</u></a>
+      </button>
+    </div>
+  </body>
+</html>

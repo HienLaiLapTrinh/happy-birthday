@@ -1,0 +1,435 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  background: black;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+  animation: bgLightUp 1.5s ease-in-out 4s forwards;
+  user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+}
+.main-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.container1 {
+  position: relative;
+  width: 500px;
+  height: 500px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.cake {
+  position: relative;
+  top: 130px;
+  width: 488px;
+  opacity: 0;
+  animation: fadeInCake 1.5s ease-in-out 3s forwards;
+  pointer-events: none;
+}
+.fire1 {
+  position: absolute;
+  width: 60px;
+  top: 166px;
+  left: 120px;
+}
+.fire2 {
+  position: absolute;
+  width: 60px;
+  top: 166px;
+  right: 125px;
+}
+.fire3 {
+  position: absolute;
+  width: 60px;
+  top: 132px;
+  left: 217px;
+}
+
+@keyframes bgLightUp {
+  to {
+    background: url(image/fasfads.jpg);
+    background-repeat: no-repeat;
+  }
+}
+/* 3. Tùy chọn: Làm ngọn lửa sáng rõ hơn bánh kem một chút */
+.fire1,
+.fire2,
+.fire3 {
+  pointer-events: none;
+  opacity: 0;
+  animation: fireAppear 1s ease-in forwards;
+  filter: drop-shadow(0 0 10px orange);
+  transition: all 1.5s cubic-bezier(0.2, 0.8, 0.5, 1);
+}
+.fire2 {
+  animation-delay: 1s;
+}
+.fire3 {
+  animation-delay: 2s;
+}
+@keyframes fireAppear {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInCake {
+  to {
+    opacity: 1;
+  }
+}
+.extinguished {
+  opacity: 0;
+  /* Di chuyển lên trên 100px và mờ dần */
+  transform: translateY(-60px) rotate(30deg) scale(0);
+  filter: grayscale(1) brightness(0.5);
+  transition: all 0.6s ease-out;
+  pointer-events: none;
+}
+.thongbao {
+  position: relative;
+  top: -600px;
+  width: 320px; /* Bạn chỉnh độ rộng tùy ý */
+  padding: 15px 25px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 30px;
+  border: 1px solid #ffebee;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  color: #d81b60;
+  font-family: "Segoe UI", sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  pointer-events: none;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  animation: inDown 1.5s ease-in-out 16s forwards;
+  transition: opacity 1.5s ease-in-out;
+}
+@keyframes inDown {
+  from {
+    transform: translateY(0px);
+  }
+  to {
+    transform: translateY(100px);
+    opacity: 1;
+  }
+}
+#text-content {
+  overflow: hidden; /* Đảm bảo không tràn chữ */
+  white-space: nowrap; /* Chữ nằm trên 1 hàng */
+  display: inline-block;
+  opacity: 0; /* Ẩn chữ lúc đầu */
+  transition: opacity 0.3s ease;
+}
+#text-content.visible {
+  opacity: 1; /* Hiện chữ khi có class visible */
+}
+.cursor {
+  display: inline-block;
+  margin-left: 2px;
+  animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.thongbao.is-hidden {
+  animation: none; /* Tắt bỏ animation inDown */
+  transition: opacity 1.5s ease-in-out; /* Bật transition để làm mờ */
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+.happybirthday {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  flex-direction: column;
+  z-index: 10;
+}
+.hb {
+  position: absolute;
+  width: 700px;
+  top: -80px;
+  left: 30px;
+  opacity: 0;
+  animation: down 3s ease-out 6.5s forwards;
+  display: block;
+  pointer-events: none;
+}
+.hat {
+  position: absolute;
+  width: 150px;
+  left: 655px;
+  top: 0px;
+  animation: downRotate 1.5s ease-in-out 8.5s forwards;
+  display: block;
+  opacity: 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+@keyframes down {
+  from {
+    transform: translateY(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+@keyframes downRotate {
+  to {
+    opacity: 1; /* Hiện rõ dần */
+  }
+}
+.decorate {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  z-index: 1;
+}
+
+.sticker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  z-index: 100;
+}
+
+@keyframes hienlen {
+  from {
+    transform: translateY(280px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-20px);
+  }
+}
+@keyframes hien {
+  to {
+    opacity: 1;
+  }
+}
+.box {
+  position: absolute;
+  width: 300px;
+  right: 100px;
+  bottom: 50px;
+}
+.sticker2 {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.nut {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+.hover {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+.nutbam {
+  position: absolute;
+  color: #ff4081;
+  padding: 12px 24px;
+  background: rgba(248, 187, 208, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 30px;
+  cursor: pointer;
+  bottom: -210px;
+  font-weight: 600;
+  font-size: 18px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px rgba(255, 64, 129, 0.2);
+  opacity: 0;
+  /* BẮT BUỘC PHẢI CÓ DÒNG NÀY ĐỂ MƯỢT */
+  transition: all 0.3s ease;
+  animation: hien 1.5s ease-out 24s forwards;
+}
+.btn-continue {
+  position: absolute;
+  color: #ff4081;
+  padding: 12px 24px;
+  background: rgba(248, 187, 208, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 30px;
+  cursor: pointer;
+  bottom: -120px;
+  font-weight: 600;
+  font-size: 18px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px rgba(255, 64, 129, 0.2);
+
+  /* BẮT BUỘC PHẢI CÓ DÒNG NÀY ĐỂ MƯỢT */
+  transition: all 0.3s ease;
+}
+
+.nutbam:hover,
+.btn-continue:hover {
+  background: rgba(255, 218, 226, 0.4);
+  transform: scale(1.08);
+  box-shadow: 0 6px 20px rgba(255, 64, 129, 0.3);
+}
+
+.nutbam:active,
+.btn-continue:active {
+  transform: scale(0.95);
+  background: rgba(248, 187, 208, 0.7);
+}
+.fairylight1 {
+  opacity: 0;
+  position: absolute;
+  width: 500px;
+  top: -870px;
+  pointer-events: none; /* Để không bị cản trở thao tác chuột */
+  animation: in 1.5s ease-out 5s forwards;
+}
+.fairylight2 {
+  opacity: 0;
+  position: absolute;
+  width: 500px;
+  top: -870px;
+  left: 200px;
+  pointer-events: none; /* Để không bị cản trở thao tác chuột */
+  animation: in 1.5s ease-out 5s forwards;
+}
+.fairylight3 {
+  opacity: 0;
+  position: absolute;
+  width: 500px;
+  top: -870px;
+  right: 200px;
+  pointer-events: none; /* Để không bị cản trở thao tác chuột */
+  animation: in 1.5s ease-out 5s forwards;
+}
+.fairylight4 {
+  opacity: 0;
+  position: absolute;
+  width: 500px;
+  top: -870px;
+  left: -300px;
+  pointer-events: none; /* Để không bị cản trở thao tác chuột */
+  animation: in 1.5s ease-out 5s forwards;
+}
+.fairylight5 {
+  opacity: 0;
+  position: absolute;
+  width: 500px;
+  top: -870px;
+  right: -300px;
+  pointer-events: none;
+  animation: in 1.5s ease-out 5s forwards;
+}
+@keyframes in {
+  from {
+    transform: translateY(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+img:hover {
+  transform: scale(1.1);
+  cursor: pointer;
+}
+
+.stk1 {
+  opacity: 0;
+  position: absolute;
+  width: 230px;
+  top: -530px;
+  left: 90px;
+  transition: transform 0.3s;
+  animation: hien 1.5s ease-in-out 9s forwards;
+}
+.stk2 {
+  opacity: 0;
+  position: absolute;
+  width: 230px;
+  left: 400px;
+  bottom: 150px;
+  transition: transform 0.3s;
+  animation: hien 1.5s ease-in-out 13.5s forwards;
+}
+.stk3 {
+  opacity: 0;
+  position: absolute;
+  width: 230px;
+  top: -380px;
+  right: 300px;
+  transition: transform 0.3s;
+  animation: hien 1s ease-in-out 12.5s forwards;
+}
+.stk4 {
+  opacity: 0;
+  position: absolute;
+  width: 300px;
+  top: -750px;
+  right: 100px;
+  transition: transform 0.3s;
+  animation: hienlen 2.5s ease-out 10s forwards;
+}
+.stk21 {
+  opacity: 0;
+  position: absolute;
+  transition: transform 0.3s;
+  width: 230px;
+  right: 420px;
+  animation: hien 1s ease-in-out 14.5s forwards;
+}
+.stk22 {
+  opacity: 0;
+  position: absolute;
+  transition: transform 0.3s;
+  width: 230px;
+  left: 600px;
+  top: -20px;
+  animation: hien 1s ease-in-out 15.5s forwards;
+}
+.stk23 {
+  opacity: 0;
+  position: absolute;
+  width: 230px;
+  transition: transform 0.3s;
+  top: -720px;
+  right: 550px;
+  animation: hien 1s ease-in-out 16.5s forwards;
+}

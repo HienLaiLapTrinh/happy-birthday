@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>By HenryT</title>
+    <link rel="icon" href="image/cat.png" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        /* Hình nền trang web */
+        background: url("image/hehe.png ") no-repeat center center;
+        background-size: cover;
+
+        background-color: #fdfcf0;
+        overflow: hidden;
+      }
+
+      .letter-wrapper {
+        position: relative; /* Cần thiết để định vị lớp chữ bên trong */
+        display: inline-block; /* Chỉ ôm lấy kích thước của ảnh */
+      }
+
+      /* Định dạng thẻ <img> bức thư */
+      .thu {
+        opacity: 0;
+        width: 550px;
+        height: auto;
+        display: block;
+        border: 1px solid black;
+        border-radius: 15px; /* Loại bỏ khoảng hở thừa dưới ảnh */
+        animation: hien 1.5s ease-out 2s forwards;
+      }
+
+      /* Vùng chứa chữ, hiệu ứng gạch dưới và thanh trượt */
+      .letter-inside {
+        opacity: 0;
+        animation: hien 1.5s ease-out 2s forwards;
+        position: absolute; /* Đặt đè lên trên ảnh */
+
+        /* BẠN CÓ THỂ ĐIỀU CHỈNH 4 THÔNG SỐ NÀY ĐỂ KHỚP VỚI KHUNG TRẮNG TRONG ẢNH CỦA BẠN */
+        top: 80px; /* Đẩy xuống một chút để không đè lên hình mèo góc trên */
+        left: 70px; /* Cách lề trái */
+        right: 70px; /* Cách lề phải */
+        bottom: 120px;
+
+        /* 1. Tạo thanh trượt dọc khi chữ quá dài */
+        overflow-y: auto;
+
+        /* 2. Tạo hiệu ứng dòng kẻ gạch dưới giống giấy viết thư */
+        line-height: 32px;
+        background-image: linear-gradient(
+          to bottom,
+          transparent 31px,
+          #e0e0e0 31px
+        );
+        background-size: 100% 32px;
+
+        /* 3. Định dạng kiểu chữ */
+        font-family: "Comic Sans MS", cursive, sans-serif;
+        font-size: 15px;
+        color: #555;
+        padding-right: 10px; /* Tránh chữ đè sát thanh cuộn */
+        word-wrap: break-word;
+      }
+
+      /* Tùy chỉnh giao diện thanh trượt cho dễ thương */
+      .letter-inside::-webkit-scrollbar {
+        width: 6px;
+      }
+      .letter-inside::-webkit-scrollbar-thumb {
+        background-color: #eed9c4;
+        border-radius: 10px;
+      }
+      .letter-inside::-webkit-scrollbar-track {
+        background-color: transparent;
+      }
+
+      /* Khoảng cách giữa các đoạn văn khớp với dòng kẻ */
+      .letter-inside p {
+        margin: 0 0 32px 0;
+        padding: 0;
+      }
+      .btn-back-style {
+        border: none;
+        font-size: 20px;
+        position: absolute; /* Cố định vị trí trên màn hình */
+        bottom: 40px; /* Cách cạnh dưới 20px */
+        padding: 10px 20px;
+        text-decoration: underline;
+        cursor: pointer;
+        font-weight: bold;
+        background-color: transparent;
+        transition: 0.3s;
+        bottom: -120px;
+        left: 230px;
+      }
+      .btn-back-style:hover {
+        color: black;
+      }
+      @keyframes hien {
+        from {
+          transform: translateY(-20px);
+        }
+        to {
+          transform: translateY(0px);
+          opacity: 1;
+        }
+      }
+      .main-container {
+        position: relative;
+      }
+      .flower1 {
+        width: 550px;
+        left: -550px;
+        top: -270px;
+        position: absolute;
+        transition: transform 0.3s;
+        cursor: pointer;
+        opacity: 0;
+        animation: fade 0.5s ease-in-out 0.5s forwards;
+      }
+      .flower2 {
+        width: 450px;
+        left: 600px;
+        position: absolute;
+        transition: transform 0.3s;
+        cursor: pointer;
+        opacity: 0;
+        animation: fade 0.5s ease-in-out 1s forwards;
+      }
+      .flower3 {
+        width: 470px;
+        left: -650px;
+        bottom: -300px;
+        position: absolute;
+        transition: transform 0.3s;
+        cursor: pointer;
+        opacity: 0;
+        animation: fade 0.5s ease-in-out 1.5s forwards;
+      }
+      img:hover {
+        transform: scale(1.1);
+      }
+      img:active {
+        transform: scale(0.95);
+      }
+      @keyframes fade {
+        to {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main-container">
+      <img
+        src="image/cb8ec92f79b7991c345b2100d44b6a05-removebg-preview.png"
+        alt="1"
+        class="flower1"
+      />
+      <img
+        src="image/dbd2e15f4db16817b86aa30fb2ebdde9-removebg-preview.png"
+        alt="2"
+        class="flower2"
+      />
+      <img
+        src="image/dda4f1a2587584a7572c181ae68636af-removebg-preview.png"
+        alt="3"
+        class="flower3"
+      />
+      <div class="letter-wrapper">
+        <!-- Hình ảnh bức thư của bạn -->
+        <img src="image/hihi.jpg" alt="letter" class="thu" />
+
+        <!-- Phần nội dung chữ bên trong -->
+        <div class="letter-inside">
+          <p>Tới đây rồi hả</p>
+          <p>
+            Hiển nghĩ Thư sẽ thích hoa nên Hiển làm thêm cái này, dù là không
+            phải hoa thật nhưng mà vẫn mong nó có thể làm cho Thư vui được phần
+            nào đó.
+          </p>
+          <p>
+            Hiển cũng không biết Thư thích hoa gì nữa, nhưng mà để giữ bí mật
+            nên Hiển không có hỏi.
+          </p>
+          <p>
+            Hoa đầu tiên là hoa hướng dương tượng trưng cho mặt trời sự ấm áp và
+            năng lực tích cực, màu vàng mang lại may mắn cho sư tử, đối với
+            Hiển, Thư là một người con gái rất ấm áp và tích cực nên Hiển chọn
+            hoa hướng dương để giúp Thư tăng cường sự ấm áp và tích cực, lúc
+            trước Thư bảo tui phải tích cực lên nên Thư phải tích cực thì tui
+            mới tích cực được.
+          </p>
+          <p>
+            Hoa thứ hai là hoa thập cẩm ựa, bữa Hiển có hỏi Thư là Thư thích màu
+            gì Thư bảo là không biết nên Hiển chọn hoa thập cẩm cho muôn màu,
+            muôn vẻ, đa dạng, không biết Thư có thích không nữa ựa.
+          </p>
+          <p>
+            Hoa cuối cùng là hoa tulip trắng, vì Hiển thấy nó đẹp nên Hiển muốn
+            tặng cho Thư, còn ý nghĩa gì thì để Thư tự tìm hiểu🙄
+            fsaklddfjalkfj.
+          </p>
+          <p>
+            Phần nhạc có 3 bài lận Thư có thời gian thì nghe nha, trước Hiển có
+            nói sinh nhật Thư Hiển hát cho Thư nghe mà suy nghĩ lại sợ hát xong
+            Thư chạy mất tiêu nên thôi để dành, Hiển thích nghe nhạc lắm hát
+            cũng được mà hổng có hay ựa, sợ cho Thư nghe như tra tấn thì ko được
+            hihi. Nút -> là next Nút <- là previous nha.
+          </p>
+          
+          <p>Một lần nữa chúc chị Thư sẽ có 1 ngày sinh nhật thật vui~</p>
+        </div>
+        <button id="btn-back" class="btn-back-style">
+          <a href="element.html"><u>Back</u></a>
+        </button>
+      </div>
+    </div>
+    <audio src="only.weba" loop autoplay></audio>
+  </body>
+</html>

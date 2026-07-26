@@ -1,0 +1,399 @@
+* {
+  box-sizing: border-box;
+  font-family: "Roboto", sans-serif;
+}
+body {
+  margin: 0px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  background: url(image/nice.jpg);
+  background-repeat: no-repeat;
+}
+
+.password {
+  position: relative;
+  width: 400px;
+  height: auto;
+  background: linear-gradient(135deg, #ffffff 0%, #fffafc 100%);
+  border: 2px solid black;
+  padding: 20px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  border-radius: 16px;
+  box-shadow: 2px 4px 12px grey;
+  z-index: 10;
+}
+/* 1. Thiết lập hiệu ứng hiện dần (Fade In) */
+@keyframes fadeInUp1 {
+  from {
+    opacity: 0;
+    transform: translateY(30px); /* Bắt đầu ở vị trí thấp hơn 30px */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+.password {
+  opacity: 0;
+  animation: fadeInUp1 2s ease-out 3s forwards;
+}
+.title {
+  font-size: 20px;
+  color: grey;
+  font-family: "Be Vietnam Pro";
+  margin-top: 14px;
+  margin-bottom: 8px;
+  font-weight: 900;
+}
+.dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid black;
+  background-color: transparent;
+  transition: background-color 0.1s ease;
+  margin-bottom: 4px;
+}
+.dots-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  width: 260px;
+  margin: 10px auto 0 auto;
+}
+.key:nth-last-child(2) {
+  /* Nút 0 */
+  grid-column: 2;
+}
+.key:nth-last-child(1) {
+  /* Nút xóa */
+  grid-column: 3;
+}
+.key {
+  font-size: 28px;
+  padding: 16px 18px;
+  border: 1px solid black;
+  border-radius: 18px;
+  background-color: white;
+  cursor: pointer;
+  box-shadow: 2px 3px 8px grey;
+  font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.1s ease;
+  transition:
+    transform 0.2s ease,
+    background-color 0.1s ease;
+}
+/* Hiệu ứng khi di chuột vào (Hover) - Phóng to lên 1.1 lần */
+.key:hover {
+  transform: scale(1.1);
+  background-color: #f0f0f0; /* Thay đổi màu nhẹ khi hover */
+}
+
+/* Hiệu ứng khi nhấn (Active) - Thu nhỏ lại còn 0.95 lần */
+.key:active {
+  transform: scale(0.95);
+  background-color: #dcdcdc; /* Màu đậm hơn khi nhấn */
+}
+.dot.active {
+  background-color: black;
+}
+
+.box1 {
+  position: absolute;
+  pointer-events: none;
+}
+.box2 {
+  position: absolute;
+  pointer-events: none;
+}
+
+.flowerin {
+  position: absolute;
+  pointer-events: none;
+  z-index: 11;
+}
+#hoain {
+  position: absolute;
+  width: 200px;
+  height: auto;
+  top: -340px;
+  right: 105px;
+}
+.sun {
+  position: absolute;
+  pointer-events: none;
+}
+#sun1 {
+  position: absolute;
+  width: 200px;
+  right: -808px;
+  top: -520px;
+  opacity: 0;
+}
+.flowerbg {
+  position: absolute;
+  pointer-events: none;
+}
+#flowerbg1 {
+  position: absolute;
+  width: 350px;
+  right: 678px;
+  top: -550px;
+  opacity: 0;
+}
+#flowerbg2 {
+  position: absolute;
+  right: -1000px;
+  bottom: -570px;
+  opacity: 0;
+}
+
+#bg4 {
+  position: absolute;
+  width: 88px;
+  right: 430px;
+  top: 235px;
+  transform: rotate(20deg);
+}
+
+.effect-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(105vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Kiểu dáng cánh hoa */
+.petal-shape {
+  position: absolute;
+  background-color: #ff69b4;
+  opacity: 0.8; /* Tăng từ 0.7 lên 0.8 để màu đậm và rõ nét hơn */
+  border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  /*hiệu ứng để cánh hoa trông nhẹ hơn */
+  box-shadow: 0 0 2px rgba(255, 105, 180, 0.5);
+  animation: fall ease-in infinite;
+  clip-path: circle(80% at 50% 50%);
+}
+
+/* Kiểu dáng icon */
+.falling-icon {
+  position: absolute;
+  animation: fall ease-in infinite;
+  font-size: 20px;
+}
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+.flowerin {
+  opacity: 0;
+  animation: fadeInDown 2s ease-out 4s forwards;
+}
+.picture {
+  position: relative;
+  z-index: 1000;
+}
+#picture1 {
+  position: absolute;
+  width: 180px;
+  top: -150px;
+  right: -720px;
+  transition: transform 0.3s;
+  opacity: 0;
+}
+
+#picture3 {
+  position: absolute;
+  width: 220px;
+  top: -750px;
+  right: 400px;
+  transition: transform 0.3s;
+  opacity: 0;
+}
+#picture4 {
+  position: absolute;
+  width: 300px;
+  top: -700px;
+  transition: transform 0.3s;
+  opacity: 0;
+}
+#picture5 {
+  position: absolute;
+  width: 250px;
+  top: -100px;
+  left: -650px;
+  transition: transform 0.3s;
+  opacity: 0;
+}
+#picture6 {
+  position: absolute;
+  width: 220px;
+  top: -450px;
+  right: -620px;
+  transition: transform 0.3s;
+  opacity: 0;
+}
+#picture7 {
+  position: absolute;
+  width: 220px;
+  bottom: -285px;
+  left: -960px;
+  transition: transform 0.3s;
+  opacity: 0;
+}
+#picture8 {
+  position: absolute;
+  width: 200px;
+  top: -550px;
+  left: -900px;
+  transition: transform 0.3s;
+  opacity: 0;
+}
+#picture9 {
+  position: absolute;
+  width: 200px;
+  bottom: -300px;
+  right: -100px;
+  transition: transform 0.3s;
+  opacity: 0;
+}
+#picture10 {
+  position: absolute;
+  width: 220px;
+  top: -200px;
+  left: -300px;
+  transition: transform 0.3s;
+  opacity: 0;
+}
+#picture11 {
+  position: absolute;
+  width: 230px;
+  top: -120px;
+  right: -500px;
+  transition: transform 0.3s;
+  opacity: 0;
+}
+#picture12 {
+  position: absolute;
+  width: 250px;
+  top: -550px;
+  right: -900px;
+  transition: transform 0.3s;
+  opacity: 0;
+}
+#picture13 {
+  position: absolute;
+  width: 220px;
+  top: -400px;
+  left: -550px;
+  transition: transform 0.3s;
+  opacity: 0;
+}
+
+#picture15 {
+  position: absolute;
+  width: 300px;
+  top: -800px;
+  right: -550px;
+  transition: transform 0.3s;
+  opacity: 0;
+}
+img:hover {
+  transform: scale(1.1);
+  cursor: pointer;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+#sun1 {
+  animation: fadeIn 1.5s ease-in-out 0.5s forwards;
+}
+#flowerbg1 {
+  animation: fadeIn 1.5s ease-in-out 1.5s forwards;
+}
+#flowerbg2 {
+  animation: fadeIn 1.5s ease-in-out 2.5s forwards;
+}
+#picture10 {
+  animation: fadeIn 1.5s ease-in-out 5.5s forwards;
+}
+#picture4 {
+  animation: fadeIn 1.5s ease-in-out 5.5s forwards;
+}
+
+#picture9 {
+  animation: fadeIn 1.5s ease-in-out 6.5s forwards;
+}
+#picture1 {
+  animation: fadeIn 1s ease-in-out 7s forwards;
+}
+#picture8 {
+  animation: fadeIn 1s ease-in-out 7.5s forwards;
+}
+#picture7 {
+  animation: fadeIn 1s ease-in-out 8s forwards;
+}
+#picture12 {
+  animation: fadeIn 1s ease-in-out 8.5s forwards;
+}
+#picture5 {
+  animation: fadeIn 1s ease-in-out 9s forwards;
+}
+#picture11 {
+  animation: fadeIn 1s ease-in-out 9.5s forwards;
+}
+#picture3 {
+  animation: fadeIn 1s ease-in-out 10s forwards;
+}
+#picture6 {
+  animation: fadeIn 1s ease-in-out 10.5s forwards;
+}
+#picture13 {
+  animation: fadeIn 1s ease-in-out 11s forwards;
+}
+#picture15 {
+  animation: fadeIn 1s ease-in-out 11.5s forwards;
+}

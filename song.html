@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>By HenryT</title>
+    <link rel="icon" href="image/cat.png" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        /* Hình nền trang web */
+        background: url("image/gfasf.jpg") no-repeat center center;
+        background-size: cover;
+        background-color: #fdfcf0;
+        overflow: hidden;
+      }
+      .player-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+
+      .main-box {
+        width: 720px;
+        height: 570px;
+        background: #fffdf9;
+        border: 4px solid #5b76b8;
+        border-radius: 16px;
+        padding: 25px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        z-index: 2;
+      }
+
+      .screen-box {
+        width: 100%;
+        height: 400px;
+        background: #222;
+        border-radius: 8px;
+        overflow: hidden;
+        position: relative;
+        border: 2px solid #333;
+      }
+
+      .screen-box iframe {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .song-title {
+        font-family: "Courier New", Courier, monospace;
+        text-align: center;
+        margin: 18px 0;
+        font-size: 20px;
+        font-weight: bold;
+        font-style: italic;
+        color: #333;
+      }
+
+      .controls-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #e8ecf8;
+        border: 2px solid #5b76b8;
+        border-radius: 30px;
+        padding: 10px 20px;
+      }
+
+      .control-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 18px;
+        font-weight: bold;
+        color: #333;
+        transition: transform 0.1s;
+      }
+
+      .control-btn:active {
+        transform: scale(0.9);
+      }
+
+      /* Hiệu ứng mờ khi nút bị vô hiệu hóa */
+      .control-btn:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+      }
+
+      /* Đĩa Vinyl thụt thò ở cạnh phải */
+      .vinyl-record {
+        position: absolute;
+        width: 500px;
+        z-index: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        animation: spin 10s linear infinite;
+        animation-play-state: paused;
+        left: 440px;
+      }
+      .vinyl-record img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .vinyl-record.playing {
+        animation-play-state: running;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .btn-back-style {
+        position: absolute;
+        border: none;
+        font-size: 20px; /* Cố định vị trí trên màn hình */
+        bottom: 40px; /* Cách cạnh dưới 20px */
+        padding: 10px 20px;
+        text-decoration: underline;
+        cursor: pointer;
+        font-weight: bold;
+        background-color: transparent;
+        transition: 0.3s;
+        bottom: -222px;
+        left: 315px;
+      }
+      .btn-back-style:hover {
+        color: black;
+      }
+      .Sticker {
+        position: absolute;
+        right: 50px;
+        top: 0px;
+      }
+      .Sticker img {
+        width: 350px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- KHUNG GIAO DIỆN NHẠC -->
+    <div class="player-container">
+      <div class="main-box">
+        <!-- Màn hình hiển thị video -->
+        <div class="screen-box" id="screenBox"></div>
+
+        <!-- Tên bài hát -->
+        <div class="song-title" id="songTitle"></div>
+
+        <!-- Thanh điều khiển có nút < và > -->
+        <div class="controls-bar">
+          <button class="control-btn" id="likeBtn">
+            <img src="image/star.png" alt="star" />
+          </button>
+          <button class="control-btn" id="prevBtn">
+            <img src="image/previous.png" alt="Previous" />
+          </button>
+          <!-- Nút lùi bài (<) -->
+          <button class="control-btn" id="playPauseBtn">
+            <img src="image/play.png" alt="play" id="playPauseIcon" />
+          </button>
+          <button class="control-btn" id="nextBtn">
+            <img src="image/next-button.png" alt="next" />
+          </button>
+          <!-- Nút tiến bài (>) -->
+          <button class="control-btn" id="starBtn">
+            <img src="image/heart.png" alt="heart" />
+          </button>
+        </div>
+      </div>
+
+      <button id="btn-back" class="btn-back-style">
+        <a href="element.html"><u>Back</u></a>
+      </button>
+
+      <!-- Đĩa Vinyl -->
+      <div class="vinyl-record" id="vinyl">
+        <img
+          src="image/77cdad166db1f4a219115b2a353c506c-removebg-preview.png"
+          alt="vinyl"
+        />
+      </div>
+    </div>
+
+    <div class="Sticker">
+      <img src="gif/Happy Kitty Sticker by Tutimon.gif" alt="listen to music" />
+    </div>
+    <script>
+      // DANH SÁCH BÀI HÁT (Bạn có thể thêm hoặc sửa link YouTube nhúng ở đây)
+      const songs = [
+        {
+          title: '"Xe đạp"',
+          url: "https://www.youtube.com/embed/3v3YYpVrEuA",
+        },
+        {
+          title: '"Tình cờ yêu em"',
+          url: "https://www.youtube.com/embed/KSe4k0WrpjY",
+        },
+        {
+          title: '"Chúng ta của hiện tại"',
+          url: "https://www.youtube.com/embed/psZ1g9fMfeo",
+        },
+      ];
+
+      let currentIndex = 0;
+      let isPlaying = false;
+
+      const songTitle = document.getElementById("songTitle");
+      const screenBox = document.getElementById("screenBox");
+      const playPauseBtn = document.getElementById("playPauseBtn");
+      const vinyl = document.getElementById("vinyl");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+
+      function updatePlayer() {
+        songTitle.textContent = songs[currentIndex].title;
+
+        // Mỗi lần chuyển bài, ta reset trạng thái về đứng (isPlaying = false)
+        isPlaying = false;
+        vinyl.classList.remove("playing");
+        playPauseIcon.src = "image/play.png";
+
+        // Load video ở trạng thái autoplay=0 (dừng)
+        screenBox.innerHTML = `<iframe src="${songs[currentIndex].url}?autoplay=0&controls=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+
+        // Khóa hoặc mở khóa nút chuyển bài phù hợp
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.disabled = currentIndex === songs.length - 1;
+      }
+
+      // Nút Next (>)
+      nextBtn.addEventListener("click", () => {
+        if (currentIndex < songs.length - 1) {
+          currentIndex++;
+          updatePlayer();
+          if (isPlaying) {
+            vinyl.classList.add("playing");
+            playPauseIcon.src = "image/pause.png";
+          }
+        }
+      });
+
+      // Nút Previous (<)
+      prevBtn.addEventListener("click", () => {
+        if (currentIndex > 0) {
+          currentIndex--;
+          updatePlayer();
+          if (isPlaying) {
+            vinyl.classList.add("playing");
+            playPauseIcon.src = "image/pause.png";
+          }
+        }
+      });
+
+      // Nút Play/Pause
+      playPauseBtn.addEventListener("click", () => {
+        isPlaying = !isPlaying;
+        let iframe = screenBox.querySelector("iframe");
+
+        if (isPlaying) {
+          vinyl.classList.add("playing");
+          playPauseIcon.src = "image/pause.png";
+          if (iframe)
+            iframe.src = iframe.src.replace("autoplay=0", "autoplay=1");
+        } else {
+          vinyl.classList.remove("playing");
+          playPauseIcon.src = "image/play.png";
+          if (iframe)
+            iframe.src = iframe.src.replace("autoplay=1", "autoplay=0");
+        }
+      });
+
+      // Khởi chạy lần đầu
+      updatePlayer();
+    </script>
+  </body>
+</html>

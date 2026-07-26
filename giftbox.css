@@ -1,0 +1,78 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  margin: 0;
+  background-image: url(image/88FDT.jpg);
+  background-repeat: no-repeat;
+  background-size: cover; /* Ép ảnh phủ kín */
+  background-position: center; /* Canh giữa ảnh */
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.giftbox img {
+  position: relative;
+  width: 328px;
+  animation: pulse 1.5s infinite alternate ease-in-out;
+  cursor: pointer;
+}
+@keyframes pulse {
+  0% {
+    transform: scale(1); /* Kích thước ban đầu */
+  }
+  100% {
+    transform: scale(1.2); /* Phóng to lên 110% */
+  }
+}
+.btn-back-style {
+  border: none;
+  font-size: 20px;
+  position: fixed; /* Cố định vị trí trên màn hình */
+  bottom: 40px; /* Cách cạnh dưới 20px */
+  padding: 10px 20px;
+  font: underline;
+  cursor: pointer;
+  font-weight: bold;
+  background-color: transparent;
+  transition: 0.3s;
+  bottom: 33px;
+  left: 915px;
+}
+.btn-back-style:hover {
+  color: black;
+}
+
+.textone {
+  font-family: "Dancing Script";
+  font-size: 70px;
+  font-weight: 900;
+  margin-bottom: -50px;
+}
+
+.texttwo {
+  font-family: "Dancing Script";
+  font-size: 50px;
+  font-weight: 900;
+  margin-top: -40px;
+  opacity: 0;
+  animation: fadeIn 1s ease-in-out 3s forwards;
+}
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
