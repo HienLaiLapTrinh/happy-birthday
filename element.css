@@ -27,18 +27,18 @@ body {
   margin: 100px auto; /* Căn giữa trang */
 }
 .btn-back-style {
-  position: absolute;
   border: none;
-  font-size: 20px; /* Cố định vị trí trên màn hình */
+  font-size: 20px;
+  position: fixed; /* Cố định vị trí trên màn hình */
   bottom: 40px; /* Cách cạnh dưới 20px */
   padding: 10px 20px;
-  text-decoration: underline;
+  font: underline;
   cursor: pointer;
   font-weight: bold;
   background-color: transparent;
   transition: 0.3s;
-  bottom: -204px;
-  left: 258px;
+  bottom: 33px;
+  left: 915px;
 }
 .btn-back-style:hover {
   color: black;
